@@ -1,6 +1,8 @@
 #include "XO_Game.h"
 #include "Memory_Game.h"
 #include "Numerical_Game.h"
+#include "SUS_Game.h"
+#include "FourInRow_Game.h"
 
 // Runs any game: T is the cell type, B the board class, U the UI class
 template <typename T, typename B, typename U>
@@ -22,6 +24,8 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Memory Tic-Tac-Toe\n"
             << "3. Numerical Tic-Tac-Toe\n"
+            << "4. SUS\n"
+            << "5. Four-in-a-row\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -38,6 +42,9 @@ int main() {
         case 1: play<char, XOBoard, XOConsoleUI>(); break;
         case 2: play<char, MemoryBoard, MemoryUI>(); break;
         case 3: play<int, NumBoard, NumUI>(); break;
+        case 4: play<char, SUS_Board, SUS_UI>(); break;
+        case 5: play<char, FourInRow_Board, FourInRow_UI>(); break;
+        
         default: cout << "Invalid choice. Try again.\n";
         }
     }
